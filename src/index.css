@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=League+Script&display=swap');
 :root {
   --bg-color: #fdfdfd;
   --text-primary: #333333;
@@ -142,7 +142,8 @@ section.light-layout .answer {
   height: 100%;
   z-index: 1;
   overflow: hidden;
-  opacity: 0.5; /* Subtle background presence */
+  color: #000;
+  /* opacity: 0.9; Subtle background presence */
 }
 
 .photo-strip-inner {
@@ -211,7 +212,7 @@ section.light-layout .answer {
 .site-footer .author-credit {
   margin-top: 1rem;
   font-size: 0.75rem;
-  opacity: 0.5;
+  /* opacity: 0.5; */
   text-transform: uppercase;
   letter-spacing: 2px;
 }

@@ -121,7 +121,6 @@ function App() {
         </div>
       </section>
       <footer className="site-footer">
-        <p>made with reciprocating love. <span className="accent">Doyin</span></p>
         <div className="author-credit">
           crafted by <a href="https://deelolade.com.ng" target="_blank" rel="noopener noreferrer">deelolade</a>
         </div>
