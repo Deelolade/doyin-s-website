@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+:root {
+  --bg-color: #fdfdfd;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --accent-color: #EF0107; /* Arsenal Red */
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --transition-slow: 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+section {
+  height: 100vh;
+  width: 100vw;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  object-fit: cover;
+  filter: brightness(0.8);
+  transition: transform 6s ease-out;
+}
+
+section:hover .background-image {
+  transform: scale(1.05);
+}
+
+.content {
+  max-width: 800px;
+  text-align: center;
+  z-index: 10;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all var(--transition-slow);
+}
+
+.content.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.question {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.answer {
+  font-family: var(--font-sans);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 600px;
+  margin: 0 auto;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Light background exceptions for text-focused sections */
+section.light-layout {
+  background-color: var(--bg-color);
+}
+
+section.light-layout .question {
+  color: var(--text-primary);
+  text-shadow: none;
+}
+
+section.light-layout .answer {
+  color: var(--text-secondary);
+  text-shadow: none;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2s infinite;
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.accent {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+  40% {transform: translateX(-50%) translateY(-10px);}
+  60% {transform: translateX(-50%) translateY(-5px);}
+}
+
+/* Photo Strip Animation for Birthday Section */
+.photo-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0.5; /* Subtle background presence */
+}
+
+.photo-strip-inner {
+  display: flex;
+  width: 200%; /* Enough to loop */
+  height: 100%;
+  animation: scroll-strip 40s linear infinite;
+}
+
+.photo-strip-inner img {
+  width: 25vw;
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+@keyframes scroll-strip {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .question {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+  .answer {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+  .photo-strip-inner img {
+    width: 50vw;
+  }
+}
+
+.site-footer {
+  background-color: #000;
+  color: #fff;
+  padding: 4rem 2rem;
+  text-align: center;
+  scroll-snap-align: end;
+  font-family: var(--font-sans);
+}
+
+.site-footer p {
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  font-weight: 300;
+  opacity: 0.8;
+}
+
+.site-footer a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+  margin-left: 0.3rem;
+}
+
+.site-footer a:hover {
+  border-bottom: 1px solid var(--accent-color);
+}
+
+.site-footer .author-credit {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  opacity: 0.5;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
